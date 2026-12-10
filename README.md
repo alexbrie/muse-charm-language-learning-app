@@ -46,6 +46,27 @@ with the Charm's rounded corners and camera cutout applied.
 - **Progress** is saved locally in the browser (`localStorage`). No
   server, no account. The app is a single static page: `index.html`.
 
+## What to ask your Muse
+
+You do not need to write any code. Just say this to your Muse, swapping
+French for your language:
+
+> Build me a Muse Charm language learning app for French, using the
+> template at https://github.com/alexbrie/muse-charm-language-learning-app.
+> Start with A1, 12 units, modeled on a regular school class, and put an
+> English translation next to every new French word.
+
+Then, as you go:
+
+- "Add the A2 level, same structure as A1."
+- "Make the next unit about food and eating out."
+- "Install it as a Muse Space on my Charm."
+- "Practice a conversation with me in French, at A1 level. Listen more
+  than you speak, and correct me when I get something wrong."
+
+Tell your Muse what you already know, so it does not bore you repeating
+basics you have done.
+
 ## Build your own, for another language
 
 All language content lives in one clearly documented `CONTENT` block at
