@@ -1,15 +1,38 @@
-# Language Learning App Template
+# Muse Charm Language Learning App
 
-A Duolingo-like language learning app template, for humans and AI agents.
-It comes from a German learning app, but contains **no German content**:
-only the UI, the lesson framework, and one small Spanish example unit
-(`Saludos` - Greetings) so it runs out of the box and shows where the
-content goes.
+A Duolingo-like language learning app template **for Muse Charm**,
+for humans and AI agents. It comes from a German learning app built for
+the Charm, but contains **no German content**: only the Charm UI, the
+lesson framework, and one small Spanish example unit (`Saludos` -
+Greetings) so it runs out of the box and shows where the content goes.
 
-Use it to build your own Duolingo-like app for another language.
+Use it to build your own Duolingo-like Charm app for another language.
+
+## Screenshots
+
+How it looks on the 480x480 Muse Charm screen:
+
+| Home | Menu | Units |
+| --- | --- | --- |
+| ![Home](screenshots/home.png) | ![Menu](screenshots/menu.png) | ![Units](screenshots/units.png) |
+
+| Grammar rule 1 | Grammar rule 2 | Quiz |
+| --- | --- | --- |
+| ![Grammar rule 1](screenshots/grammar.png) | ![Grammar rule 2](screenshots/grammar-2.png) | ![Quiz](screenshots/quiz.png) |
+
+| Flashcards | Build your own |
+| --- | --- |
+| ![Flashcards](screenshots/flashcards.png) | ![Build your own](screenshots/build-your-own.png) |
+
+The `screenshots/` folder also has `-masked` versions of each shot,
+with the Charm's rounded corners and camera cutout applied.
 
 ## What you get
 
+- **Made for the Charm screen:** 480x480 square layout, safe insets
+  54/38/30 clear of the rounded corners and camera, compact titles,
+  multiple items per line, one-line footers with a visible Menu button,
+  lesson text 19px or larger, haptic tick on every button.
 - **CEFR structure:** A1 first, then A2, B1, B2, C1, C2 locked as coming
   next. 12 units per level, unit titles with English translations.
 - **Lesson flow:** grammar rules first (if any), then a quiz over all the
@@ -39,14 +62,13 @@ prefer). To make the app yours:
    teacher is worse than no teacher. Teach grammar at first use, make
    ambiguous forms explicit, and put an English translation next to every
    new word.
-4. Open `index.html` in a browser, or ask your AI agent to install it as
-   a Muse Space for you.
+4. Ask your AI agent to install it as a Muse Space for your Charm.
 
 ## For AI agents
 
 Read `AGENTS.md` in this repo before building on this template. It has
-the authoritative instructions for agents: where the content goes, the
-lesson flow to keep, and the quality rules to follow.
+the authoritative instructions for agents: the Charm layout rules, where
+the content goes, the lesson flow to keep, and the quality rules.
 
 ## Author
 

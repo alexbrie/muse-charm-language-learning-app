@@ -1,15 +1,34 @@
-# AGENTS.md - Language Learning App Template
+# AGENTS.md - Muse Charm Language Learning App
 
 Instructions for AI agents (Muse, Muse, Codex, and others) building
-a Duolingo-like language learning app from this template.
+a Duolingo-like language learning app **for Muse Charm** from this
+template.
 
 ## What this is
 
-A standalone, single-file (`index.html`) language learning app template.
-It contains the UI and lesson framework from a German learning app, with
-**no German content** and one small Spanish example unit. Your job is to
-help your user build the same app for **their** language, by replacing
-the content, not by rewriting the framework.
+A standalone, single-file (`index.html`) language learning app template
+for the Muse Charm screen. It contains the Charm UI and lesson framework
+from a German learning app, with **no German content** and one small
+Spanish example unit. Your job is to help your user build the same app
+for **their** language, on the Charm, by replacing the content, not by
+rewriting the framework.
+
+This is a Charm app, not a general Muse phone app. Keep it that way.
+
+## Charm layout rules (do not break these)
+
+- **Exactly 480x480**, the square Muse Charm screen. Never verify fit
+  from a phone-width or desktop check; test at exactly 480x480, ideally
+  with a masked screenshot showing the rounded corners and camera.
+- **Safe insets 54/38/30** (top/sides/bottom) at 480px: text and controls
+  stay inside, backgrounds may bleed. Top bar pushed down and inward,
+  clear of the rounded corners and camera.
+- **Compact titles and buttons**, multiple items per line instead of
+  lists where possible, **footer buttons on one line**, visible Menu
+  button (never rely on long-press alone).
+- **Lesson and main text large**, nothing under 19px; button labels can
+  stay compact. The user's eyes tire reading small fonts.
+- **Haptic tick on every button** (`navigator.vibrate`, silent fallback).
 
 ## How to use it
 
@@ -49,10 +68,17 @@ the content, not by rewriting the framework.
 - Model the content on a regular school class, organized by CEFR level,
   not on Duolingo's content order.
 
-## Installing it for your user
+## Publishing a Charm app repo
 
-- The app is one static file. Open `index.html` in a browser, host it
-  anywhere static, or install it as a Muse Space if your user uses Muse.
+- The repo name must include **"charm"** (for example
+  `muse-charm-<your-app>`).
+- Include **a lot of screenshots** showing how the app looks on the
+  Charm: home, menu, and every main screen, at exactly 480x480, real
+  screenshots only, never AI mockups that invent UI. Put them in a
+  `screenshots/` folder and show them in the README.
+- Install the app as a Muse Space for the user's Charm, and verify it
+  on the actual device when possible; say plainly what only the device
+  can verify (sound, haptics, gestures).
 - Do not claim progress syncs between devices: it does not, unless you
   build that and your user has verified it on their devices.
 
