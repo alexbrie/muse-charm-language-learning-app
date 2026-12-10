@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Language Learning App Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f7f5; --surface:#ffffff; --surface-2:#eef4f1; --ink:#17302a; --muted:#5c726b;
+    --line:#d8e4de; --brand:#0e9f6e; --brand-dark:#077a52; --brand-soft:#dcf5e9;
+    --accent:#ff7a59; --accent-soft:#ffe7df; --sun:#ffb020; --sun-soft:#fff1d6;
+    --danger:#d64545; --danger-soft:#fde3e3; --shadow:0 10px 30px rgba(23,48,42,.10);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1714; --surface:#17241f; --surface-2:#1e2f28; --ink:#eef7f2; --muted:#a7beb4;
+      --line:#2b4037; --brand:#22c07f; --brand-dark:#159a64; --brand-soft:#14382a;
+      --accent:#ff8a6b; --accent-soft:#3d2620; --sun:#ffb020; --sun-soft:#3a2f14;
+      --danger:#ff7b7b; --danger-soft:#3d1f1f; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit; cursor:pointer; min-height:44px}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--sun); outline-offset:2px}
+  .wrap{max-width:1120px; margin:0 auto; padding:18px 18px 56px}
+  [hidden]{display:none !important}
+
+  /* ---------- top stats ---------- */
+  .topbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:16px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px}
+  .pill{
+    display:inline-flex; align-items:center; gap:7px; padding:8px 14px; min-height:40px;
+    background:var(--surface); border:2px solid var(--line); border-radius:999px;
+    font-weight:800; font-size:15px; color:var(--ink);
+  }
+  .pill svg{width:18px;height:18px;flex:none}
+  .pill .lbl{color:var(--muted); font-weight:700}
+  button.pill:hover{border-color:var(--brand)}
+  .top-actions{display:flex; gap:8px; flex-wrap:wrap}
+  .ghost-btn{
+    background:var(--surface); border:2px solid var(--line); color:var(--ink);
+    border-radius:999px; padding:8px 16px; font-weight:800;
+  }
+  .ghost-btn:hover{border-color:var(--brand)}
+
+  /* ---------- hero / course card ---------- */
+  .hero{
+    background:linear-gradient(135deg,#0b7a55 0%,#0e9f6e 55%,#17b978 100%);
+    color:#fff; border-radius:26px; padding:26px 26px 24px; box-shadow:var(--shadow);
+    position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px;
+    border-radius:50%; background:rgba(255,255,255,.12);
+  }
+  .hero::before{
+    content:""; position:absolute; right:70px; bottom:-90px; width:160px; height:160px;
+    border-radius:50%; background:rgba(255,176,32,.25);
+  }
+  .hero-inner{position:relative; z-index:1}
+  .hero .course{font-size:15px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; opacity:.92}
+  .hero h1{margin:4px 0 6px; font-size:clamp(28px,5vw,40px); line-height:1.1; font-weight:900}
+  .hero p{margin:0 0 18px; max-width:560px; font-size:16.5px; line-height:1.45; opacity:.96}
+  .hero-row{display:flex; flex-wrap:wrap; gap:14px; align-items:center}
+  .btn{
+    border:0; border-radius:16px; padding:13px 24px; font-weight:900; font-size:16px;
+    background:var(--brand); color:#fff; box-shadow:0 4px 0 var(--brand-dark);
+    transition:transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--brand-dark)}
+  .btn:disabled{opacity:.45; cursor:not-allowed; box-shadow:none}
+  .btn-light{background:#fff; color:#077a52; box-shadow:0 4px 0 rgba(0,0,0,.22)}
+  .btn-accent{background:var(--accent); box-shadow:0 4px 0 #d85a3c; color:#fff}
+  .btn-plain{background:var(--surface-2); color:var(--ink); box-shadow:0 4px 0 var(--line)}
+  .hero-progress{flex:1 1 220px; max-width:380px}
+  .hero-progress .hp-label{display:flex; justify-content:space-between; font-weight:800; font-size:14px; margin-bottom:6px}
+  .bar{height:14px; border-radius:999px; background:rgba(255,255,255,.28); overflow:hidden}
+  .bar > div{height:100%; border-radius:999px; background:var(--sun); width:0; transition:width .5s ease}
+  .bar.on-light{background:var(--surface-2)}
+  .bar.on-light > div{background:var(--brand)}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid; grid-template-columns:1fr; gap:22px; margin-top:22px}
+  @media (min-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr) 330px; align-items:start}
+    .sidebar{position:sticky; top:18px}
+  }
+  .card{background:var(--surface); border:2px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+  .card h2{margin:0 0 4px; font-size:21px; font-weight:900}
+  .card .sub{margin:0 0 16px; color:var(--muted); line-height:1.45; font-size:15px}
+  .sidebar{display:grid; gap:16px}
+  .menu-btn{
+    width:100%; display:flex; align-items:center; gap:14px; text-align:left;
+    background:var(--surface); border:2px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px; color:var(--ink); box-shadow:var(--shadow);
+  }
+  .menu-btn:hover{border-color:var(--brand)}
+  .menu-btn .icon{
+    width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;
+    background:var(--brand-soft); color:var(--brand-dark);
+  }
+  .menu-btn .icon svg{width:26px;height:26px}
+  .menu-btn .icon.amber{background:var(--sun-soft); color:#b97a06}
+  .menu-btn .icon.coral{background:var(--accent-soft); color:#d85a3c}
+  .menu-btn b{display:block; font-size:17px}
+  .menu-btn span{color:var(--muted); font-size:14px; line-height:1.35; display:block}
+  .menu-btn .chev{margin-left:auto; color:var(--muted); font-weight:900; font-size:20px}
+
+  /* ---------- levels & units ---------- */
+  .levels{display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 18px}
+  .level-chip{
+    border:2px solid var(--line); background:var(--surface-2); color:var(--muted);
+    border-radius:999px; padding:9px 18px; font-weight:900; font-size:15px;
+    display:inline-flex; align-items:center; gap:7px;
+  }
+  .level-chip svg{width:14px;height:14px}
+  .level-chip.active{background:var(--brand); border-color:var(--brand); color:#fff}
+  .level-chip:not(.active):hover{border-color:var(--brand); color:var(--ink)}
+  .units{display:grid; gap:12px}
+  .unit{
+    display:flex; gap:16px; align-items:center; width:100%; text-align:left;
+    background:var(--surface); border:2px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px; color:var(--ink);
+  }
+  .unit:hover{border-color:var(--brand)}
+  .unit .num{
+    width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;
+    font-weight:900; font-size:20px; background:var(--brand-soft); color:var(--brand-dark);
+    border:3px solid var(--brand);
+  }
+  .unit.done .num{background:var(--brand); color:#fff}
+  .unit.empty .num,.unit.locked .num{background:var(--surface-2); color:var(--muted); border-color:var(--line)}
+  .unit.empty,.unit.locked{opacity:.75}
+  .unit .u-title{font-size:18px; font-weight:900; line-height:1.25}
+  .unit .u-title .en{color:var(--muted); font-weight:700}
+  .unit .u-meta{color:var(--muted); font-size:14px; margin-top:2px; line-height:1.4}
+  .unit .u-badge{
+    margin-left:auto; flex:none; font-size:13px; font-weight:900; padding:6px 12px; border-radius:999px;
+    background:var(--sun-soft); color:#9a6803;
+  }
+  .unit.done .u-badge{background:var(--brand-soft); color:var(--brand-dark)}
+  .unit.empty .u-badge,.unit.locked .u-badge{background:var(--surface-2); color:var(--muted)}
+  @media (max-width:560px){
+    .unit .u-badge{display:none}
+    .unit .num{width:46px;height:46px;font-size:17px}
+  }
+  .example-note{
+    margin-top:16px; background:var(--sun-soft); border:2px dashed var(--sun);
+    border-radius:var(--radius); padding:16px 18px; line-height:1.5; font-size:15px;
+  }
+  .example-note b{font-weight:900}
+
+  /* ---------- lesson / quiz screens ---------- */
+  .screen{max-width:760px; margin:0 auto}
+  .screen-head{display:flex; align-items:center; gap:14px; margin-bottom:20px}
+  .back-btn{
+    width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--line);
+    background:var(--surface); color:var(--ink); font-size:20px; font-weight:900; display:grid; place-items:center;
+  }
+  .screen-head h2{margin:0; font-size:24px; font-weight:900; line-height:1.2}
+  .screen-head .sub{color:var(--muted); font-size:14.5px; margin-top:2px}
+  .rule{border-top:2px solid var(--line); padding:16px 0}
+  .rule:first-of-type{border-top:0; padding-top:4px}
+  .rule h3{margin:0 0 6px; font-size:18px; font-weight:900}
+  .rule p{margin:0 0 10px; line-height:1.55; font-size:16px}
+  .example{
+    background:var(--surface-2); border-radius:14px; padding:12px 16px; line-height:1.5;
+  }
+  .example .t{font-weight:900; font-size:17px}
+  .example .e{color:var(--muted)}
+  .screen-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+  .screen-actions .btn{flex:1 1 200px}
+
+  .quiz-top{display:flex; align-items:center; gap:14px; margin-bottom:8px}
+  .quiz-top .bar{flex:1}
+  .q-count{font-weight:900; color:var(--muted); font-size:14px; white-space:nowrap}
+  .q-prompt{color:var(--muted); font-weight:800; font-size:15px; margin:18px 0 6px}
+  .q-word{font-size:clamp(30px,6vw,42px); font-weight:900; line-height:1.15; margin:0 0 24px}
+  .options{display:grid; gap:12px}
+  @media (min-width:640px){ .options{grid-template-columns:1fr 1fr} }
+  .option{
+    text-align:left; background:var(--surface); border:2px solid var(--line); border-radius:16px;
+    padding:16px 18px; font-size:17.5px; font-weight:800; color:var(--ink); min-height:58px;
+    box-shadow:0 3px 0 var(--line);
+  }
+  .option:hover{border-color:var(--brand)}
+  .option.selected{border-color:var(--brand); background:var(--brand-soft)}
+  .option.correct{border-color:var(--brand); background:var(--brand-soft); color:var(--brand-dark)}
+  .option.wrong{border-color:var(--danger); background:var(--danger-soft); color:var(--danger)}
+  .option:disabled{cursor:default; opacity:.85}
+  .feedback{
+    margin-top:20px; border-radius:16px; padding:16px 18px; font-size:16.5px; line-height:1.45; font-weight:700;
+  }
+  .feedback.good{background:var(--brand-soft); color:var(--brand-dark)}
+  .feedback.bad{background:var(--danger-soft); color:var(--danger)}
+  .feedback b{font-weight:900}
+
+  /* ---------- results ---------- */
+  .result-hero{text-align:center; padding:10px 0 4px}
+  .result-badge{
+    width:88px;height:88px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
+    background:var(--brand-soft); color:var(--brand-dark);
+  }
+  .result-badge svg{width:44px;height:44px}
+  .result-hero h2{margin:0 0 6px; font-size:30px; font-weight:900}
+  .result-hero p{margin:0; color:var(--muted); font-size:16.5px; line-height:1.5}
+  .result-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0}
+  .rstat{background:var(--surface-2); border-radius:16px; padding:16px 8px; text-align:center}
+  .rstat .v{font-size:26px; font-weight:900}
+  .rstat .k{color:var(--muted); font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.05em}
+  .word-list{width:100%; border-collapse:collapse; font-size:16px}
+  .word-list th{text-align:left; color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.05em; padding:8px 10px; border-bottom:2px solid var(--line)}
+  .word-list td{padding:11px 10px; border-bottom:1px solid var(--line); line-height:1.4}
+  .word-list tr:last-child td{border-bottom:0}
+  .word-list .t{font-weight:900}
+  .word-list tr.missed td{background:var(--danger-soft)}
+  .word-list tr.missed td:first-child{border-radius:10px 0 0 10px}
+  .word-list tr.missed td:last-child{border-radius:0 10px 10px 0}
+  .miss-tag{font-size:12px; font-weight:900; color:var(--danger); text-transform:uppercase; letter-spacing:.04em}
+
+  /* ---------- flashcards ---------- */
+  .seg{display:flex; background:var(--surface-2); border:2px solid var(--line); border-radius:999px; padding:4px; gap:4px}
+  .seg button{
+    flex:1; border:0; background:transparent; border-radius:999px; padding:10px 12px;
+    font-weight:900; color:var(--muted); font-size:15px;
+  }
+  .seg button.active{background:var(--brand); color:#fff}
+  .flash-stage{perspective:1200px; margin:22px 0 6px}
+  .flash-card{
+    width:100%; min-height:260px; border:0; border-radius:26px; padding:0; background:transparent;
+    position:relative; transform-style:preserve-3d; transition:transform .45s ease; color:var(--ink);
+  }
+  .flash-card.flipped{transform:rotateY(180deg)}
+  .flash-face{
+    position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border-radius:26px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; padding:28px; text-align:center; border:2px solid var(--line); background:var(--surface);
+    box-shadow:var(--shadow);
+  }
+  .flash-face.back{transform:rotateY(180deg); background:var(--brand-soft); border-color:var(--brand)}
+  .flash-face .side{font-size:13px; font-weight:900; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
+  .flash-face .word{font-size:clamp(32px,7vw,46px); font-weight:900; line-height:1.15}
+  .flash-face .hint{color:var(--muted); font-size:14.5px}
+  @media (prefers-reduced-motion: reduce){
+    .flash-card{transition:none}
+    .bar > div{transition:none}
+    html{scroll-behavior:auto}
+  }
+  .empty-state{text-align:center; padding:34px 20px; color:var(--muted); line-height:1.55; font-size:16px}
+  .empty-state b{color:var(--ink); display:block; font-size:19px; margin-bottom:6px}
+
+  /* ---------- readme ---------- */
+  .readme h3{margin:24px 0 8px; font-size:18px; font-weight:900}
+  .readme h3:first-of-type{margin-top:6px}
+  .readme p,.readme li{line-height:1.6; font-size:15.5px}
+  .readme ul{margin:6px 0; padding-left:22px}
+  .readme code{background:var(--surface-2); padding:1px 7px; border-radius:7px; font-size:.92em; font-weight:700}
+  .readme pre{
+    background:var(--surface-2); border:2px solid var(--line); border-radius:14px;
+    padding:16px; font-size:13.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere;
+  }
+  .danger-zone{margin-top:26px; border-top:2px solid var(--line); padding-top:18px}
+
+  .toast{
+    position:fixed; left:50%; transform:translateX(-50%) translateY(20px); bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--ink); color:var(--bg); font-weight:800; font-size:15px; line-height:1.4;
+    padding:13px 20px; border-radius:14px; max-width:min(92vw,520px); text-align:center;
+    opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; z-index:50;
+    box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================================
+     CONTENT — the only part you edit to build your own language app.
+
+     In a GitHub repo you can move this whole block into a file called
+     content.js and load it (with a script tag) before the framework below.
+     Everything language-specific lives in the CONTENT object: the language
+     name, the levels, the units, the grammar rules, and the vocabulary.
+     The framework code underneath never needs to change.
+
+     The Spanish unit below is a tiny EXAMPLE so the app runs out of the box.
+     Delete it and write your own units in its place.
+     ============================================================================ -->
+<script>
+const CONTENT = {
+  /* The language being learned. "target" labels appear in the UI, so keep
+     them short. baseLanguage is the language explanations are written in. */
+  language: {
+    target: "Spanish",        // shown in buttons, e.g. "Spanish first"
+    targetNative: "Español",  // the language's own name for itself
+    base: "English"           // language of translations and explanations
+  },
+
+  /* Course shape. Levels run A1 -> C2. A level with no units in `levels`
+     below is shown locked as "coming next"; add content and it unlocks.
+     Every level shows this many unit slots; slots without content are
+     shown as empty placeholders waiting to be filled. */
+  unitsPerLevel: 12,
+  levelOrder: ["A1", "A2", "B1", "B2", "C1", "C2"],
+
+  /* Levels and units. To add a unit, copy a unit object and edit it:
+       id          unique, stable string (progress is saved against it —
+                   don't rename ids after publishing)
+       titleTarget unit title in the target language
+       titleBase   the same title translated into the base language
+       grammar     optional list of rules shown before the quiz;
+                   use [] (or omit) for a vocabulary-only unit
+       vocabulary  every word here is quizzed, so keep units digestible
+                   (8-15 words works well). Each entry:
+                     target  the word/phrase in the target language
+                     base    its translation
+                     note    optional short usage note
+     Units unlock in order: unit 2 opens once unit 1 is completed.        */
+  levels: {
+    "A1": [
+      {
+        id: "a1-unit-1",
+        titleTarget: "Saludos",
+        titleBase: "Greetings",
+        grammar: [
+          {
+            heading: "Greetings change with the time of day",
+            body: "Spanish uses a different greeting in the morning than in the evening. Buenos días covers the morning, and buenas noches covers the evening and night — it works both as “good evening” when you arrive and “good night” when you leave.",
+            exampleTarget: "¡Buenos días!",
+            exampleBase: "Good morning!"
+          },
+          {
+            heading: "Polite phrases come in pairs",
+            body: "Por favor (“please”) softens a request, and gracias (“thank you”) is answered with de nada (“you're welcome”, literally “of nothing”). Perdón is the all-purpose “excuse me / sorry” for getting attention or apologising lightly.",
+            exampleTarget: "Gracias. — De nada.",
+            exampleBase: "Thank you. — You're welcome."
+          }
+        ],
+        vocabulary: [
+          { target: "hola",          base: "hello" },
+          { target: "buenos días",   base: "good morning" },
+          { target: "buenas noches", base: "good evening / good night" },
+          { target: "adiós",         base: "goodbye" },
+          { target: "gracias",       base: "thank you" },
+          { target: "de nada",       base: "you're welcome" },
+          { target: "por favor",     base: "please" },
+          { target: "perdón",        base: "excuse me / sorry" },
+          { target: "sí",            base: "yes" },
+          { target: "no",            base: "no" }
+        ]
+      }
+      /* Add units 2-12 here, then "A2": [ ... ] and so on. */
+    ]
+  }
+};
+</script>
+
+<!-- ============================================================================
+     FRAMEWORK — lesson flow, quiz, flashcards, XP, streak, mistake review,
+     and local progress saving. You should not need to edit below this line
+     to make an app for another language; edit CONTENT above instead.
+     ============================================================================ -->
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- content helpers ---------------- */
+  var LANG = CONTENT.language;
+  var UNITS_PER_LEVEL = CONTENT.unitsPerLevel || 12;
+  var LEVELS = CONTENT.levelOrder || ["A1","A2","B1","B2","C1","C2"];
+
+  function unitsForLevel(level){
+    var given = (CONTENT.levels && CONTENT.levels[level]) || [];
+    var slots = [];
+    for (var i = 0; i < UNITS_PER_LEVEL; i++){
+      slots.push(given[i] || null); /* null = empty placeholder slot */
+    }
+    return slots;
+  }
+  function levelHasContent(level){
+    return unitsForLevel(level).some(function(u){ return u && u.vocabulary && u.vocabulary.length; });
+  }
+  function allUnits(){
+    var out = [];
+    LEVELS.forEach(function(level){
+      unitsForLevel(level).forEach(function(u, i){
+        if (u) out.push({ level: level, index: i, unit: u });
+      });
+    });
+    return out;
+  }
+  function findUnit(unitId){
+    var found = null;
+    allUnits().forEach(function(entry){ if (entry.unit.id === unitId) found = entry; });
+    return found;
+  }
+  function wordKey(unitId, target){ return unitId + "::" + target; }
+
+  /* ---------------- progress (saved locally in the browser) ----------------
+     One localStorage key holds XP, streak, completed units, mistakes, and
+     the flashcard direction. Rename the key if you fork this for a second
+     language so the two apps don't share progress.                       */
+  var STORAGE_KEY = "language-learning-template-progress-v1";
+  var memoryFallback = null;
+
+  function defaultProgress(){
+    return {
+      xp: 0,
+      streak: { count: 0, lastDay: null },
+      completed: {},   /* unitId -> { best: n, total: n, perfect: bool } */
+      mistakes: {},    /* wordKey -> { unitId, target, base, count } */
+      flashcardDirection: "base-first" /* or "target-first" */
+    };
+  }
+  function loadProgress(){
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw){
+        var parsed = JSON.parse(raw);
+        var base = defaultProgress();
+        for (var k in base) if (!(k in parsed)) parsed[k] = base[k];
+        return parsed;
+      }
+    } catch (e) { /* storage unavailable (private mode etc.) — fall through */ }
+    return memoryFallback || defaultProgress();
+  }
+  function saveProgress(){
+    memoryFallback = progress;
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+  }
+  var progress = loadProgress();
+
+  function todayKey(d){
+    d = d || new Date();
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+  function touchStreak(){
+    var today = todayKey();
+    if (progress.streak.lastDay === today) return;
+    var yesterday = todayKey(new Date(Date.now() - 86400000));
+    progress.streak.count = (progress.streak.lastDay === yesterday) ? progress.streak.count + 1 : 1;
+    progress.streak.lastDay = today;
+  }
+  function streakIsCurrent(){
+    return progress.streak.lastDay === todayKey() ||
+           progress.streak.lastDay === todayKey(new Date(Date.now() - 86400000));
+  }
+  function mistakeList(){
+    return Object.keys(progress.mistakes).map(function(k){ return progress.mistakes[k]; })
+      .sort(function(a,b){ return b.count - a.count; });
+  }
+  function studiedWords(){
+    /* Flashcards draw from every word in a completed unit. */
+    var words = [];
+    allUnits().forEach(function(entry){
+      if (progress.completed[entry.unit.id]){
+        entry.unit.vocabulary.forEach(function(w){
+          words.push({ unitId: entry.unit.id, target: w.target, base: w.base, note: w.note || "" });
+        });
+      }
+    });
+    return words;
+  }
+  function unitState(entry){
+    /* "done" | "open" | "locked" (previous unit unfinished) | "empty" */
+    if (!entry.unit || !entry.unit.vocabulary || !entry.unit.vocabulary.length) return "empty";
+    if (progress.completed[entry.unit.id]) return "done";
+    var slots = unitsForLevel(entry.level);
+    for (var i = 0; i < entry.index; i++){
+      var prev = slots[i];
+      if (prev && prev.vocabulary && prev.vocabulary.length && !progress.completed[prev.id]) return "locked";
+    }
+    return "open";
+  }
+  function nextOpenUnit(){
+    var entries = allUnits();
+    for (var i = 0; i < entries.length; i++){
+      if (unitState(entries[i]) === "open") return entries[i];
+    }
+    return null;
+  }
+
+  /* ---------------- tiny utilities ---------------- */
+  var app = document.getElementById("app");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+  }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function scrollTop(){ window.scrollTo(0, 0); }
+
+  var ICONS = {
+    bolt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>',
+    flame: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2s1 3.2-1.2 5.6C9 9.6 7.5 11 7.5 13.5a4.5 4.5 0 0 0 9 0c0-1.5-.7-2.6-1.4-3.8-.3 1-.9 1.7-1.8 2.1C13.6 8.6 13.4 4.8 12 2zM12 22a7 7 0 0 1-7-7c0-2.9 1.6-5 3-6.7C9.6 6.3 11 4.6 11 2c3 1.8 4.6 4.6 4.9 7.6.5-.6.9-1.3 1.1-2.1 1.2 1.5 2 3.4 2 5.5a7 7 0 0 1-7 7z"/></svg>',
+    cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2.5"/><path d="M8 6V5a2.5 2.5 0 0 1 2.5-2.5H18A2.5 2.5 0 0 1 20.5 5v10a2.5 2.5 0 0 1-2.5 2.5h-1.5"/></svg>',
+    target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>'
+  };
+
+  /* ---------------- shared chrome ---------------- */
+  function statsBar(){
+    var mistakes = mistakeList().length;
+    var streak = streakIsCurrent() ? progress.streak.count : 0;
+    return '' +
+    '<div class="topbar">' +
+      '<div class="stats">' +
+        '<span class="pill" style="color:#b97a06">' + ICONS.bolt + progress.xp + ' <span class="lbl">XP</span></span>' +
+        '<span class="pill" style="color:#d85a3c">' + ICONS.flame + streak + ' <span class="lbl">day streak</span></span>' +
+        '<button class="pill" data-action="mistakes" aria-label="Review mistakes">' + ICONS.target + mistakes + ' <span class="lbl">to review</span></button>' +
+      '</div>' +
+      '<div class="top-actions">' +
+        '<button class="ghost-btn" data-action="flashcards">Flashcards</button>' +
+        '<button class="ghost-btn" data-action="readme">Build your own</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function screenHead(title, sub){
+    return '<div class="screen-head">' +
+      '<button class="back-btn" data-action="home" aria-label="Back to course">←</button>' +
+      '<div><h2>' + esc(title) + '</h2>' + (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') + '</div>' +
+    '</div>';
+  }
+
+  /* ---------------- home ---------------- */
+  var selectedLevel = LEVELS.filter(levelHasContent)[0] || LEVELS[0];
+
+  function renderHome(){
+    var entries = allUnits();
+    var totalUnits = entries.filter(function(e){ return e.unit.vocabulary && e.unit.vocabulary.length; }).length;
+    var doneUnits = entries.filter(function(e){ return progress.completed[e.unit.id]; }).length;
+    var pct = totalUnits ? Math.round(doneUnits / totalUnits * 100) : 0;
+    var next = nextOpenUnit();
+    var studied = studiedWords().length;
+    var mistakes = mistakeList().length;
+
+    var levelChips = LEVELS.map(function(level){
+      var has = levelHasContent(level);
+      var active = level === selectedLevel;
+      return '<button class="level-chip' + (active ? ' active' : '') + '" data-action="level" data-level="' + esc(level) + '"' +
+        (active ? ' aria-current="true"' : '') + '>' +
+        (has ? '' : ICONS.lock) + esc(level) + (has ? '' : ' · coming next') + '</button>';
+    }).join("");
+
+    var slots = unitsForLevel(selectedLevel);
+    var unitCards = slots.map(function(unit, i){
+      var entry = { level: selectedLevel, index: i, unit: unit };
+      var state = unit ? unitState(entry) : "empty";
+      var num = i + 1;
+      if (!unit || state === "empty"){
+        return '<button class="unit empty" data-action="empty-unit">' +
+          '<span class="num">' + num + '</span>' +
+          '<span><span class="u-title">Empty unit slot</span>' +
+          '<span class="u-meta" style="display:block">Add a unit object to CONTENT to fill this slot.</span></span>' +
+          '<span class="u-badge">Template</span></button>';
+      }
+      var done = progress.completed[unit.id];
+      var meta = unit.vocabulary.length + ' words' +
+        (unit.grammar && unit.grammar.length ? ' · ' + unit.grammar.length + (unit.grammar.length === 1 ? ' grammar rule' : ' grammar rules') : ' · vocabulary only') +
+        (done ? ' · best ' + done.best + '/' + done.total + (done.perfect ? ' · perfect' : '') : '');
+      var badge = state === "done" ? 'Done ✓' : state === "locked" ? 'Locked' : 'Start';
+      return '<button class="unit ' + state + '" data-action="unit" data-unit="' + esc(unit.id) + '">' +
+        '<span class="num">' + (state === "done" ? '✓' : num) + '</span>' +
+        '<span><span class="u-title">' + esc(unit.titleTarget) + ' <span class="en">· ' + esc(unit.titleBase) + '</span></span>' +
+        '<span class="u-meta" style="display:block">' + esc(meta) + '</span></span>' +
+        '<span class="u-badge">' + badge + '</span></button>';
+    }).join("");
+
+    var continueBtn = next
+      ? '<button class="btn btn-light" data-action="unit" data-unit="' + esc(next.unit.id) + '">' +
+        (doneUnits ? 'Continue' : 'Start') + ' · ' + esc(next.unit.titleTarget) + '</button>'
+      : (totalUnits
+          ? '<button class="btn btn-light" data-action="flashcards">Review with flashcards</button>'
+          : '');
+
+    app.innerHTML =
+      statsBar() +
+      '<section class="hero"><div class="hero-inner">' +
+        '<div class="course">' + esc(LANG.targetNative) + ' · CEFR ' + esc(selectedLevel) + '</div>' +
+        '<h1>Learn ' + esc(LANG.target) + ', one unit at a time</h1>' +
+        '<p>Read the grammar rules, then take a quiz over every word in the unit. ' +
+        'Earn 1 XP per correct answer, plus 5 XP for a perfect lesson. No hearts, no timers — mistakes just come back for review.</p>' +
+        '<div class="hero-row">' + continueBtn +
+          '<div class="hero-progress"><div class="hp-label"><span>Course progress</span><span>' +
+            doneUnits + ' of ' + totalUnits + (totalUnits === 1 ? ' unit' : ' units') + '</span></div>' +
+            '<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div style="width:' + pct + '%"></div></div>' +
+          '</div>' +
+        '</div>' +
+      '</div></section>' +
+
+      '<div class="layout">' +
+        '<section class="card">' +
+          '<h2>Course path</h2>' +
+          '<p class="sub">Levels run A1 to C2, ' + UNITS_PER_LEVEL + ' units each. Levels without content yet stay locked as “coming next”.</p>' +
+          '<div class="levels">' + levelChips + '</div>' +
+          '<div class="units">' + unitCards + '</div>' +
+          '<div class="example-note"><b>This is a template.</b> The one playable unit above is a tiny ' +
+            esc(LANG.target) + ' example so you can try the lesson flow. All language content lives in one ' +
+            '<b>CONTENT</b> block at the top of this file — swap it to build the same app for any language. ' +
+            '<button class="ghost-btn" data-action="readme" style="margin-top:10px">How to replace the content</button></div>' +
+        '</section>' +
+
+        '<aside class="sidebar">' +
+          '<button class="menu-btn" data-action="flashcards">' +
+            '<span class="icon">' + ICONS.cards + '</span>' +
+            '<span><b>Flashcards</b><span>' + (studied
+              ? studied + ' words from completed units, in random order. ' + esc(LANG.base) + ' first by default.'
+              : 'Finish a unit and its words show up here for review.') + '</span></span>' +
+            '<span class="chev">›</span></button>' +
+          '<button class="menu-btn" data-action="mistakes">' +
+            '<span class="icon coral">' + ICONS.target + '</span>' +
+            '<span><b>Mistake review</b><span>' + (mistakes
+              ? mistakes + (mistakes === 1 ? ' word' : ' words') + ' waiting for another try.'
+              : 'Words you miss in a quiz collect here.') + '</span></span>' +
+            '<span class="chev">›</span></button>' +
+          '<button class="menu-btn" data-action="readme">' +
+            '<span class="icon amber">' + ICONS.book + '</span>' +
+            '<span><b>Build your own</b><span>How to replace the example content with another language.</span></span>' +
+            '<span class="chev">›</span></button>' +
+        '</aside>' +
+      '</div>';
+    scrollTop();
+  }
+
+  /* ---------------- lesson: grammar first ---------------- */
+  function renderGrammar(entry){
+    var unit = entry.unit;
+    var rules = unit.grammar || [];
+    var rulesHtml = rules.length
+      ? rules.map(function(rule){
+          return '<div class="rule"><h3>' + esc(rule.heading) + '</h3><p>' + esc(rule.body) + '</p>' +
+            (rule.exampleTarget
+              ? '<div class="example"><span class="t">' + esc(rule.exampleTarget) + '</span>' +
+                (rule.exampleBase ? '<br><span class="e">' + esc(rule.exampleBase) + '</span>' : '') + '</div>'
+              : '') +
+            '</div>';
+        }).join("")
+      : '<p class="sub">This unit is vocabulary only — straight to the quiz.</p>';
+
+    app.innerHTML = statsBar() +
+      '<section class="screen">' +
+        screenHead(unit.titleTarget + ' · ' + unit.titleBase,
+          'Level ' + entry.level + ' · Unit ' + (entry.index + 1) + ' — grammar first, then a quiz over all ' + unit.vocabulary.length + ' words') +
+        '<div class="card">' + rulesHtml + '</div>' +
+        '<div class="screen-actions">' +
+          '<button class="btn" data-action="start-quiz" data-unit="' + esc(unit.id) + '">Start quiz · ' + unit.vocabulary.length + ' questions</button>' +
+        '</div>' +
+      '</section>';
+    scrollTop();
+  }
+
+  /* ---------------- quiz engine ----------------
+     One question per vocabulary word, alternating direction
+     (target -> base, base -> target). Used for lessons and for
+     mistake practice. No hearts: a wrong answer is recorded for
+     review and the quiz moves on.                              */
+  var quiz = null;
+
+  function buildQuestions(words, distractorPool){
+    return shuffle(words).map(function(word, i){
+      var direction = i % 2 === 0 ? "target-to-base" : "base-to-target";
+      var correct = direction === "target-to-base" ? word.base : word.target;
+      var others = shuffle(distractorPool.filter(function(w){
+        return (direction === "target-to-base" ? w.base : w.target) !== correct;
+      })).slice(0, 3).map(function(w){
+        return direction === "target-to-base" ? w.base : w.target;
+      });
+      return {
+        word: word,
+        direction: direction,
+        prompt: direction === "target-to-base" ? word.target : word.base,
+        correct: correct,
+        options: shuffle([correct].concat(others))
+      };
+    });
+  }
+
+  function startLessonQuiz(entry){
+    var words = entry.unit.vocabulary.map(function(w){
+      return { unitId: entry.unit.id, target: w.target, base: w.base, note: w.note || "" };
+    });
+    quiz = {
+      mode: "lesson", entry: entry,
+      questions: buildQuestions(words, words),
+      index: 0, selected: null, checked: false,
+      correctCount: 0, missed: []
+    };
+    renderQuiz();
+  }
+
+  function startMistakeQuiz(){
+    var words = mistakeList();
+    if (!words.length) return;
+    var pool = [];
+    allUnits().forEach(function(e){
+      e.unit.vocabulary.forEach(function(w){ pool.push({ target: w.target, base: w.base }); });
+    });
+    quiz = {
+      mode: "mistakes", entry: null,
+      questions: buildQuestions(words, pool.length >= 4 ? pool : words),
+      index: 0, selected: null, checked: false,
+      correctCount: 0, missed: []
+    };
+    renderQuiz();
+  }
+
+  function renderQuiz(){
+    var q = quiz.questions[quiz.index];
+    var total = quiz.questions.length;
+    var pct = Math.round(quiz.index / total * 100);
+    var promptLabel = q.direction === "target-to-base"
+      ? 'What does this mean in ' + LANG.base + '?'
+      : 'How do you say this in ' + LANG.target + '?';
+
+    var options = q.options.map(function(opt, i){
+      var cls = "option";
+      if (quiz.checked){
+        if (opt === q.correct) cls += " correct";
+        else if (i === quiz.selected) cls += " wrong";
+      } else if (i === quiz.selected) cls += " selected";
+      return '<button class="' + cls + '" data-action="option" data-index="' + i + '"' +
+        (quiz.checked ? ' disabled' : '') + '>' + esc(opt) + '</button>';
+    }).join("");
+
+    var feedback = "";
+    if (quiz.checked){
+      var wasRight = q.options[quiz.selected] === q.correct;
+      feedback = '<div class="feedback ' + (wasRight ? 'good' : 'bad') + '">' +
+        (wasRight
+          ? '<b>Correct!</b> ' + esc(q.word.target) + ' = ' + esc(q.word.base) + (q.word.note ? ' — ' + esc(q.word.note) : '')
+          : '<b>Not quite.</b> ' + esc(q.word.target) + ' = ' + esc(q.word.base) + '. It will come back in mistake review.') +
+        '</div>';
+    }
+
+    var actionBtn = quiz.checked
+      ? '<button class="btn" data-action="quiz-next">' + (quiz.index + 1 < total ? 'Continue' : 'See results') + '</button>'
+      : '<button class="btn" data-action="quiz-check"' + (quiz.selected === null ? ' disabled' : '') + '>Check</button>';
+
+    app.innerHTML = statsBar() +
+      '<section class="screen">' +
+        '<div class="quiz-top">' +
+          '<button class="back-btn" data-action="home" aria-label="Quit quiz">✕</button>' +
+          '<div class="bar on-light" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div style="width:' + pct + '%"></div></div>' +
+          '<span class="q-count">' + (quiz.index + 1) + ' / ' + total + '</span>' +
+        '</div>' +
+        '<p class="q-prompt">' + esc(promptLabel) + '</p>' +
+        '<h2 class="q-word">' + esc(q.prompt) + '</h2>' +
+        '<div class="options">' + options + '</div>' +
+        feedback +
+        '<div class="screen-actions">' + actionBtn + '</div>' +
+      '</section>';
+    scrollTop();
+  }
+
+  function checkAnswer(){
+    var q = quiz.questions[quiz.index];
+    var wasRight = q.options[quiz.selected] === q.correct;
+    var key = wordKey(q.word.unitId, q.word.target);
+    if (wasRight){
+      quiz.correctCount++;
+      delete progress.mistakes[key]; /* a correct answer clears the word from review */
+    } else {
+      quiz.missed.push(q.word);
+      var existing = progress.mistakes[key];
+      progress.mistakes[key] = {
+        unitId: q.word.unitId, target: q.word.target, base: q.word.base,
+        count: existing ? existing.count + 1 : 1
+      };
+    }
+    quiz.checked = true;
+    saveProgress();
+    renderQuiz();
+  }
+
+  function finishQuiz(){
+    var total = quiz.questions.length;
+    var correct = quiz.correctCount;
+    var perfect = correct === total;
+    /* XP: 1 per correct answer, +5 for a perfect lesson. */
+    var xpEarned = correct + (quiz.mode === "lesson" && perfect ? 5 : 0);
+    progress.xp += xpEarned;
+    touchStreak();
+
+    if (quiz.mode === "lesson"){
+      var unit = quiz.entry.unit;
+      var prev = progress.completed[unit.id];
+      progress.completed[unit.id] = {
+        best: Math.max(prev ? prev.best : 0, correct),
+        total: total,
+        perfect: perfect || !!(prev && prev.perfect)
+      };
+    }
+    saveProgress();
+    renderResults({ total: total, correct: correct, perfect: perfect, xpEarned: xpEarned });
+  }
+
+  function renderResults(result){
+    var isLesson = quiz.mode === "lesson";
+    var unit = isLesson ? quiz.entry.unit : null;
+    var missedTargets = {};
+    quiz.missed.forEach(function(w){ missedTargets[w.target] = true; });
+
+    var headline = result.perfect ? "Perfect lesson!" :
+                   result.correct >= result.total * 0.7 ? "Lesson complete" : "Keep going";
+    if (!isLesson) headline = result.perfect ? "All cleared!" : "Review done";
+    var sub = isLesson
+      ? (result.perfect
+          ? 'Every word right — that earns the 5 XP perfect bonus.'
+          : 'The words you missed are saved to mistake review and flashcards.')
+      : (result.perfect
+          ? 'Every word you reviewed is now cleared from mistake review.'
+          : 'Words you missed again stay in mistake review for next time.');
+
+    /* The full word list appears after the quiz only when there were
+       mistakes; a clean run goes straight to advancing. */
+    var wordList = "";
+    if (isLesson && quiz.missed.length){
+      var rows = unit.vocabulary.map(function(w){
+        var missed = !!missedTargets[w.target];
+        return '<tr' + (missed ? ' class="missed"' : '') + '><td class="t">' + esc(w.target) +
+          (missed ? ' <span class="miss-tag">missed</span>' : '') + '</td><td>' + esc(w.base) + '</td></tr>';
+      }).join("");
+      wordList = '<div class="card" style="margin-top:20px"><h2>Word list</h2>' +
+        '<p class="sub">Review the words from this unit — the ones you missed are highlighted.</p>' +
+        '<table class="word-list"><thead><tr><th>' + esc(LANG.target) + '</th><th>' + esc(LANG.base) + '</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div>';
+    }
+
+    var next = nextOpenUnit();
+    var advanceBtn = "";
+    if (isLesson && next && next.unit.id !== unit.id){
+      advanceBtn = '<button class="btn" data-action="unit" data-unit="' + esc(next.unit.id) + '">Next unit · ' + esc(next.unit.titleTarget) + '</button>';
+    } else if (isLesson && !next){
+      advanceBtn = '<button class="btn" data-action="flashcards">Review with flashcards</button>';
+    }
+    var retryBtn = isLesson
+      ? '<button class="btn btn-plain" data-action="start-quiz" data-unit="' + esc(unit.id) + '">Retake quiz</button>'
+      : (mistakeList().length ? '<button class="btn btn-plain" data-action="practice-mistakes">Practice remaining</button>' : '');
+
+    app.innerHTML = statsBar() +
+      '<section class="screen">' +
+        '<div class="card"><div class="result-hero">' +
+          '<div class="result-badge">' + ICONS.check + '</div>' +
+          '<h2>' + esc(headline) + '</h2><p>' + esc(sub) + '</p>' +
+        '</div>' +
+        '<div class="result-stats">' +
+          '<div class="rstat"><div class="v">' + result.correct + '/' + result.total + '</div><div class="k">Correct</div></div>' +
+          '<div class="rstat"><div class="v">+' + result.xpEarned + '</div><div class="k">XP earned</div></div>' +
+          '<div class="rstat"><div class="v">' + (streakIsCurrent() ? progress.streak.count : 0) + '</div><div class="k">Day streak</div></div>' +
+        '</div></div>' +
+        wordList +
+        '<div class="screen-actions">' + advanceBtn + retryBtn +
+          '<button class="btn btn-plain" data-action="home">Back to course</button>' +
+        '</div>' +
+      '</section>';
+    scrollTop();
+  }
+
+  /* ---------------- flashcards ---------------- */
+  var flash = { deck: [], index: 0, flipped: false };
+
+  function renderFlashcards(keepDeck){
+    var words = studiedWords();
+    var direction = progress.flashcardDirection;
+    if (!keepDeck || !flash.deck.length){
+      flash.deck = shuffle(words);
+      flash.index = 0;
+      flash.flipped = false;
+    }
+    var seg = '<div class="seg" role="group" aria-label="Flashcard direction">' +
+      '<button data-action="flash-direction" data-direction="base-first" class="' + (direction === "base-first" ? 'active' : '') + '">' + esc(LANG.base) + ' first</button>' +
+      '<button data-action="flash-direction" data-direction="target-first" class="' + (direction === "target-first" ? 'active' : '') + '">' + esc(LANG.target) + ' first</button>' +
+    '</div>';
+
+    var body;
+    if (!words.length){
+      body = '<div class="empty-state"><b>No flashcards yet</b>' +
+        'Complete a unit and all of its words join the deck, drawn in random order from everything you have studied so far.</div>';
+    } else {
+      var word = flash.deck[flash.index % flash.deck.length];
+      var front = direction === "base-first"
+        ? { side: LANG.base, text: word.base }
+        : { side: LANG.target, text: word.target };
+      var back = direction === "base-first"
+        ? { side: LANG.target, text: word.target }
+        : { side: LANG.base, text: word.base };
+      body =
+        '<div class="flash-stage">' +
+          '<button class="flash-card' + (flash.flipped ? ' flipped' : '') + '" data-action="flash-flip" aria-label="Flip flashcard">' +
+            '<span class="flash-face"><span class="side">' + esc(front.side) + '</span>' +
+              '<span class="word">' + esc(front.text) + '</span>' +
+              '<span class="hint">Tap to flip</span></span>' +
+            '<span class="flash-face back"><span class="side">' + esc(back.side) + '</span>' +
+              '<span class="word">' + esc(back.text) + '</span>' +
+              (word.note ? '<span class="hint">' + esc(word.note) + '</span>' : '<span class="hint">Tap to flip back</span>') + '</span>' +
+          '</button>' +
+        '</div>' +
+        '<p class="sub" style="text-align:center;margin:10px 0 0">Card ' + (flash.index % flash.deck.length + 1) + ' of ' + flash.deck.length +
+          ' · random across all words studied so far</p>' +
+        '<div class="screen-actions">' +
+          '<button class="btn btn-plain" data-action="flash-shuffle">Shuffle deck</button>' +
+          '<button class="btn" data-action="flash-next">Next card</button>' +
+        '</div>';
+    }
+
+    app.innerHTML = statsBar() +
+      '<section class="screen">' +
+        screenHead("Flashcards", "Random review of every word from completed units") +
+        seg + body +
+      '</section>';
+    scrollTop();
+  }
+
+  /* ---------------- mistake review ---------------- */
+  function renderMistakes(){
+    var mistakes = mistakeList();
+    var body;
+    if (!mistakes.length){
+      body = '<div class="card"><div class="empty-state"><b>Nothing to review</b>' +
+        'Words you miss in a quiz collect here. Answer one correctly — in a lesson or in practice — and it clears from the list.</div></div>';
+    } else {
+      var rows = mistakes.map(function(m){
+        var entry = findUnit(m.unitId);
+        var where = entry ? entry.level + ' · ' + entry.unit.titleTarget : '';
+        return '<tr><td class="t">' + esc(m.target) + '</td><td>' + esc(m.base) + '</td>' +
+          '<td>' + esc(where) + (m.count > 1 ? ' · missed ' + m.count + '×' : '') + '</td></tr>';
+      }).join("");
+      body = '<div class="card"><table class="word-list">' +
+        '<thead><tr><th>' + esc(LANG.target) + '</th><th>' + esc(LANG.base) + '</th><th>From</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div>' +
+        '<div class="screen-actions">' +
+          '<button class="btn" data-action="practice-mistakes">Practice these ' + mistakes.length + (mistakes.length === 1 ? ' word' : ' words') + '</button>' +
+        '</div>';
+    }
+    app.innerHTML = statsBar() +
+      '<section class="screen">' +
+        screenHead("Mistake review", "Every word you have missed, most-missed first") +
+        body +
+      '</section>';
+    scrollTop();
+  }
+
+  /* ---------------- README / build your own ---------------- */
+  var resetArmed = false;
+  function renderReadme(){
+    resetArmed = false;
+    app.innerHTML = statsBar() +
+      '<section class="screen">' +
+        screenHead("Build your own", "Turn this template into an app for any language") +
+        '<div class="card readme">' +
+          '<h3>What this is</h3>' +
+          '<p>A single static page — no server, no build step. Open <code>index.html</code> in a browser, or drop it on any static host (GitHub Pages works as-is). ' +
+          'The ' + esc(LANG.target) + ' unit in the course is a tiny example so you can try the lesson flow; replace it with your own content.</p>' +
+
+          '<h3>Where the language content lives</h3>' +
+          '<p>Everything language-specific sits in one clearly marked <code>CONTENT</code> block at the top of the file: the language name, the CEFR levels, the units, the grammar rules, and the vocabulary. ' +
+          'The framework code below it never needs to change. In a repo you can move that block into its own <code>content.js</code> file and load it before the framework script — swapping languages then means editing only that one file.</p>' +
+
+          '<h3>Adding a unit</h3>' +
+          '<p>Copy a unit object inside <code>CONTENT.levels</code> and edit it. Each level shows ' + UNITS_PER_LEVEL + ' unit slots; empty slots are placeholders until you fill them, and a level with no units at all (A2–C2 here) stays locked as “coming next”.</p>' +
+          '<pre>{\n' +
+          '  id: "a1-unit-2",            // unique + stable: progress saves against it\n' +
+          '  titleTarget: "…",           // unit title in the target language\n' +
+          '  titleBase: "…",             // the same title translated\n' +
+          '  grammar: [                  // optional; [] for vocabulary only\n' +
+          '    { heading: "…", body: "…",\n' +
+          '      exampleTarget: "…", exampleBase: "…" }\n' +
+          '  ],\n' +
+          '  vocabulary: [               // every word here gets quizzed\n' +
+          '    { target: "…", base: "…" },\n' +
+          '    { target: "…", base: "…", note: "optional usage note" }\n' +
+          '  ]\n' +
+          '}</pre>' +
+          '<ul>' +
+            '<li>Keep units to roughly 8–15 words — the quiz covers <b>all</b> of a unit\'s vocabulary, in both directions.</li>' +
+            '<li>Units unlock in order: the next unit opens once the previous one is completed.</li>' +
+            '<li>Change <code>CONTENT.language</code> and the whole UI relabels itself (buttons, prompts, flashcard direction).</li>' +
+          '</ul>' +
+
+          '<h3>How the lesson flow works</h3>' +
+          '<ul>' +
+            '<li>Grammar rules first (when a unit has any), then a quiz over every word in the unit.</li>' +
+            '<li>No hearts and no timers. A wrong answer is recorded for mistake review and the quiz moves on.</li>' +
+            '<li>The full word list is shown after the quiz only if there were mistakes; a clean run goes straight to the next unit.</li>' +
+            '<li>XP is 1 per correct answer, plus 5 for a perfect lesson. Finishing a lesson keeps your day streak alive.</li>' +
+            '<li>Flashcards live in the menu, ' + esc(LANG.base) + '-first by default with a ' + esc(LANG.target) + '-first option, drawn at random from all words in completed units.</li>' +
+          '</ul>' +
+
+          '<h3>Progress saving</h3>' +
+          '<p>XP, streak, completed units, mistakes, and the flashcard direction save locally in the browser under one <code>localStorage</code> key. ' +
+          'Nothing is sent anywhere. If you fork this for a second language, rename the storage key in the framework so the two apps don\'t share progress.</p>' +
+
+          '<div class="danger-zone">' +
+            '<h3>Start over</h3>' +
+            '<p>Clear XP, streak, completed units, and mistakes saved in this browser.</p>' +
+            '<button class="btn btn-accent" data-action="reset-progress" id="reset-btn">Reset my progress</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+    scrollTop();
+  }
+
+  /* ---------------- actions ---------------- */
+  document.addEventListener("click", function(event){
+    var el = event.target.closest("[data-action]");
+    if (!el) return;
+    var action = el.getAttribute("data-action");
+
+    if (action === "home"){ quiz = null; renderHome(); }
+    else if (action === "flashcards"){ renderFlashcards(false); }
+    else if (action === "mistakes"){ renderMistakes(); }
+    else if (action === "readme"){ renderReadme(); }
+    else if (action === "level"){
+      var level = el.getAttribute("data-level");
+      if (levelHasContent(level)){ selectedLevel = level; renderHome(); }
+      else toast(level + " is coming next — add units for it in CONTENT and it unlocks.");
+    }
+    else if (action === "empty-unit"){
+      toast("This slot is empty. Add a unit object to CONTENT.levels to fill it.");
+    }
+    else if (action === "unit"){
+      var entry = findUnit(el.getAttribute("data-unit"));
+      if (!entry) return;
+      if (unitState(entry) === "locked"){
+        toast("Finish the previous unit first — units unlock in order.");
+        return;
+      }
+      selectedLevel = entry.level;
+      renderGrammar(entry);
+    }
+    else if (action === "start-quiz"){
+      var quizEntry = findUnit(el.getAttribute("data-unit"));
+      if (quizEntry) startLessonQuiz(quizEntry);
+    }
+    else if (action === "practice-mistakes"){ startMistakeQuiz(); }
+    else if (action === "option"){
+      if (quiz && !quiz.checked){
+        quiz.selected = parseInt(el.getAttribute("data-index"), 10);
+        renderQuiz();
+      }
+    }
+    else if (action === "quiz-check"){
+      if (quiz && quiz.selected !== null && !quiz.checked) checkAnswer();
+    }
+    else if (action === "quiz-next"){
+      if (!quiz) return;
+      if (quiz.index + 1 < quiz.questions.length){
+        quiz.index++; quiz.selected = null; quiz.checked = false;
+        renderQuiz();
+      } else {
+        finishQuiz();
+      }
+    }
+    else if (action === "flash-flip"){
+      flash.flipped = !flash.flipped;
+      var card = document.querySelector(".flash-card");
+      if (card) card.classList.toggle("flipped", flash.flipped);
+    }
+    else if (action === "flash-next"){
+      flash.index = (flash.index + 1) % Math.max(flash.deck.length, 1);
+      if (flash.index === 0) flash.deck = shuffle(flash.deck); /* reshuffle each pass */
+      flash.flipped = false;
+      renderFlashcards(true);
+    }
+    else if (action === "flash-shuffle"){
+      flash.deck = shuffle(flash.deck);
+      flash.index = 0; flash.flipped = false;
+      renderFlashcards(true);
+    }
+    else if (action === "flash-direction"){
+      progress.flashcardDirection = el.getAttribute("data-direction");
+      saveProgress();
+      flash.flipped = false;
+      renderFlashcards(true);
+    }
+    else if (action === "reset-progress"){
+      if (!resetArmed){
+        resetArmed = true;
+        el.textContent = "Tap again to erase everything";
+        setTimeout(function(){
+          resetArmed = false;
+          var btn = document.getElementById("reset-btn");
+          if (btn) btn.textContent = "Reset my progress";
+        }, 4000);
+      } else {
+        progress = defaultProgress();
+        saveProgress();
+        flash = { deck: [], index: 0, flipped: false };
+        toast("Progress cleared. Fresh start!");
+        renderHome();
+      }
+    }
+  });
+
+  renderHome();
+})();
+</script>
+</body>
+</html>
