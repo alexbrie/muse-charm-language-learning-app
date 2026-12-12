@@ -14,18 +14,19 @@ How it looks on the 480x480 Muse Charm screen:
 
 | Home | Menu | Units |
 | --- | --- | --- |
-| ![Home](screenshots/home.png) | ![Menu](screenshots/menu.png) | ![Units](screenshots/units.png) |
+| ![Home](screenshots/framed/home.png) | ![Menu](screenshots/framed/menu.png) | ![Units](screenshots/framed/units.png) |
 
 | Grammar rule 1 | Grammar rule 2 | Quiz |
 | --- | --- | --- |
-| ![Grammar rule 1](screenshots/grammar.png) | ![Grammar rule 2](screenshots/grammar-2.png) | ![Quiz](screenshots/quiz.png) |
+| ![Grammar rule 1](screenshots/framed/grammar.png) | ![Grammar rule 2](screenshots/framed/grammar-2.png) | ![Quiz](screenshots/framed/quiz.png) |
 
 | Flashcards | Build your own |
 | --- | --- |
-| ![Flashcards](screenshots/flashcards.png) | ![Build your own](screenshots/build-your-own.png) |
+| ![Flashcards](screenshots/framed/flashcards.png) | ![Build your own](screenshots/framed/build-your-own.png) |
 
-The `screenshots/` folder also has `-masked` versions of each shot,
-with the Charm's rounded corners and camera cutout applied.
+Shown in a rendered Charm bezel. The `screenshots/` folder also has the
+raw 480x480 shots and `-masked` versions with the Charm's rounded
+corners and camera cutout applied.
 
 ## What you get
 
